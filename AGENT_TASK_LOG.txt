@@ -342,6 +342,17 @@ Prompt: The enlarged decree stretched the words across the stone. That spacing i
 - The two passages are the same size, 579 by 1161, and the letters are as large as that allows without pulling them apart.
 - Replaced [decree.png](decree.png) and pushed straight to `main`.
 
+### 2026-12-07 02:03 CST — Task received
+
+Prompt: Make the Ghukliak alphabet usable in Paint.NET's text tool. Do whatever that takes.
+
+### 2026-12-07 02:08 CST — Task completed
+
+- Paint.NET can only type with an installed font, so the rune strokes were turned into [Ghukliak.ttf](Ghukliak.ttf). A–Z and a–z are the same runes. æ and Æ are included. Period, comma, colon, semicolon, ! and ? are the square mark.
+- Compared the font against the original strokes. The shapes match, including the closed counter in O.
+- The Pages site now publishes the font. Pushed straight to `main`.
+
+
 
 
 
