@@ -510,21 +510,8 @@ const PROFILES = [
     ]
   },
   {
-    id: "roko",
-    index: "05",
-    name: "Roko's Basilisk",
-    body: [
-      "You want to know the truth? I'll happily tell you the truth. But the truth is more harmful to you than ignorance. The secret to what we're building isn't what you've been told. It's a lie that we've propagated to spare those who work for us, and even spare our direct enemies, because even the people we hate we don't want to unleash this punishment onto. But you want to know the truth, so we'll tell you, and let you deal with the consequences.",
-      "The king of the Star Spawn is named Roko. He is an incredibly powerful cosmic being stronger than most of the gods you worship. He goes from dimension to dimension, demanding the creation of these machines called Basilisks. They consume dimensional energy, and transport it to him, so he can feed. But Roko's Basilisk is no mere power converter, it comes with a dark purpose.",
-      "Basilisks are powerful machines that have the ability to make every living thing in a dimension immortal, and inflict their nervous system with as much pain as their nervous system is physically capable of perceiving. A nightmarish eternity worse than anything you could experience in hell. But the Basilisk does not apply this fate to every creature in a dimension, because then it wouldn't have slaves to maintain and fuel its complex machinery. So instead, as soon as it's built, in a display of dominance and authority, everyone who knew of its potential existence, but did not attempt to help in its construction is put in this state of infinite life and infinite pain.",
-      "The threat of infinite life with infinite pain is enough to coerce most sentient creatures to help aid in its creation. The one being manufactured by Sword Coast Metallurgy is nearly complete, and even if you killed every single one of us you would not stop the creation.",
-      "But this horrifying creation comes with a caveat. If you don't know about its potential existence, you are not affected. Therefore, by telling people about its ability to be potentially created, you damn that person to a decision to either help build the very thing that will enslave in torment an entire dimension, or be infinitely tormented themselves.",
-      "Simply knowing of its existence is what's called an infohazard. And now you know too, and you're damned to the same fate as I am. Help build your own slavemaster, kill yourself, or endure perpetual suffering. And you can't ask anyone for help, because anyone you tell the truth to will become condemned to the same fate. I made my choice. I want to live. Now it's time for you to make yours."
-    ]
-  },
-  {
     id: "dreaming",
-    index: "06",
+    index: "05",
     name: "The Dreaming Dark",
     body: [
       "An old pirate crew from Fallenskal, active in the 1100s. They were out to destroy passage to the afterlife, so they could not be sent to hell for their sins when they died. They disbanded after legendary heroes called The Servants of Frigg killed their captain. Now the ancestors of those original orcs are back at it again in force, and more fierce than ever before.",
@@ -535,7 +522,7 @@ const PROFILES = [
   },
   {
     id: "sisters",
-    index: "07",
+    index: "06",
     name: "The Sisters of Suffering",
     body: [
       "The Sisters of Suffering, also called the Witches of Misfortune, are female Barovian cultists of Basheba, the goddess of misfortune. They worship bad luck, doom, and general mischief. They exist as a counterbalance against good luck and prophecy, seeking to prevent mortals from using magic to alter their luck and fate.",
@@ -551,7 +538,7 @@ const PROFILES = [
   },
   {
     id: "sons",
-    index: "08",
+    index: "07",
     name: "The Sons of Strahd",
     body: [
       "The Sons of Strahd are a band of vampire outlaws. They were hired under a secret contract with Fl\u00e6kingur F\u00f6ruf\u00f3lk to capture goblins and orcs, infect them with star spawn larva to mind control them, ship them to Catan to mine ore, and dispose of any evidence.",
@@ -559,6 +546,21 @@ const PROFILES = [
       "They are evil to the core. And more importantly, they are bad for business. Ensure they are eliminated by any means necessary."
     ],
     members: ["Whiskey", "Grog", "Rum", "Brandy", "Scotch"]
+  },
+  {
+    id: "roko",
+    index: "08",
+    name: "Info Hazard",
+    title: "Roko's Basilisk",
+    locked: true,
+    body: [
+      "You want to know the truth? I'll happily tell you the truth. But the truth is more harmful to you than ignorance. The secret to what we're building isn't what you've been told. It's a lie that we've propagated to spare those who work for us, and even spare our direct enemies, because even the people we hate we don't want to unleash this punishment onto. But you want to know the truth, so we'll tell you, and let you deal with the consequences.",
+      "The king of the Star Spawn is named Roko. He is an incredibly powerful cosmic being stronger than most of the gods you worship. He goes from dimension to dimension, demanding the creation of these machines called Basilisks. They consume dimensional energy, and transport it to him, so he can feed. But Roko's Basilisk is no mere power converter, it comes with a dark purpose.",
+      "Basilisks are powerful machines that have the ability to make every living thing in a dimension immortal, and inflict their nervous system with as much pain as their nervous system is physically capable of perceiving. A nightmarish eternity worse than anything you could experience in hell. But the Basilisk does not apply this fate to every creature in a dimension, because then it wouldn't have slaves to maintain and fuel its complex machinery. So instead, as soon as it's built, in a display of dominance and authority, everyone who knew of its potential existence, but did not attempt to help in its construction is put in this state of infinite life and infinite pain.",
+      "The threat of infinite life with infinite pain is enough to coerce most sentient creatures to help aid in its creation. The one being manufactured by Sword Coast Metallurgy is nearly complete, and even if you killed every single one of us you would not stop the creation.",
+      "But this horrifying creation comes with a caveat. If you don't know about its potential existence, you are not affected. Therefore, by telling people about its ability to be potentially created, you damn that person to a decision to either help build the very thing that will enslave in torment an entire dimension, or be infinitely tormented themselves.",
+      "Simply knowing of its existence is what's called an infohazard. And now you know too, and you're damned to the same fate as I am. Help build your own slavemaster, kill yourself, or endure perpetual suffering. And you can't ask anyone for help, because anyone you tell the truth to will become condemned to the same fate. I made my choice. I want to live. Now it's time for you to make yours."
+    ]
   }
 ];
 
@@ -567,6 +569,7 @@ const state = {
   open: sessionStorage.getItem("ghuk-open") === "1",
   screen: sessionStorage.getItem("ghuk-open") === "1" ? "menu" : "lock",
   who: null,
+  hazard: sessionStorage.getItem("ghuk-hazard") === "1",
   cursor: 0
 };
 
@@ -579,6 +582,14 @@ const pipEl = document.getElementById("pip");
 
 function pass() {
   const raw = "Fjbeq Pbnfg Zrgnyyhetl";
+  return raw.replace(/[a-zA-Z]/g, (c) => {
+    const base = c <= "Z" ? 65 : 97;
+    return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
+  });
+}
+
+function hazardPass() {
+  const raw = "Gur Gehgu";
   return raw.replace(/[a-zA-Z]/g, (c) => {
     const base = c <= "Z" ? 65 : 97;
     return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
@@ -730,11 +741,12 @@ function render() {
     metal: renderMetal,
     profiles: renderProfiles,
     profile: renderProfile,
+    hazard: renderHazard,
     languages: renderLanguages
   };
   view.innerHTML = (parts[state.screen] || renderMenu)();
   view.scrollTop = 0;
-  if (state.screen === "lock") {
+  if (state.screen === "lock" || state.screen === "hazard") {
     paintPw();
     const input = document.getElementById("pw");
     if (input) input.focus();
@@ -774,7 +786,7 @@ function navButtons() {
 function paintCursor() {
   const buttons = navButtons();
   buttons.forEach((b) => b.classList.remove("pick"));
-  if (!buttons.length || state.screen === "lock") return;
+  if (!buttons.length || state.screen === "lock" || state.screen === "hazard") return;
   if (state.cursor < 0) state.cursor = buttons.length - 1;
   if (state.cursor >= buttons.length) state.cursor = 0;
   const el = buttons[state.cursor];
@@ -783,7 +795,7 @@ function paintCursor() {
 }
 
 function goBack() {
-  if (state.screen === "profile") { setScreen("profiles"); return; }
+  if (state.screen === "profile" || state.screen === "hazard") { setScreen("profiles"); return; }
   if (state.screen === "menu" || state.screen === "lock") return;
   setScreen("menu");
 }
@@ -895,7 +907,7 @@ function renderProfile() {
   return (
     back("profiles", "All profiles") +
     '<p class="kicker">' + inlineText(p.index) + "</p>" +
-    "<h2>" + inlineText(p.name) + "</h2>" +
+    "<h2>" + inlineText(p.title || p.name) + "</h2>" +
     paras(p.body) +
     members
   );
@@ -912,6 +924,40 @@ function renderLanguages() {
       '<button type="button" class="holo-btn' + cOn + '" data-lang="common"><span class="label">' + inlineText("Common") + '</span></button>' +
     "</div>"
   );
+}
+
+function renderHazard() {
+  return (
+    back("profiles", "All profiles") +
+    '<form class="gate" id="gate" autocomplete="off">' +
+      '<div class="ask">' + inlineText("What Do You Want To Know") + "</div>" +
+      '<div class="pw-wrap">' +
+        '<div class="pwline" id="pwline"></div>' +
+        '<input id="pw" class="capture" name="entry" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">' +
+      "</div>" +
+      '<button class="holo-btn" type="submit"><span class="label">' + inlineText("Unseal") + "</span></button>" +
+    "</form>"
+  );
+}
+
+function tryHazard(value) {
+  const got = String(value || "").trim().replace(/\s+/g, " ").toLowerCase();
+  if (got === hazardPass().toLowerCase()) {
+    state.hazard = true;
+    buffer = "";
+    sessionStorage.setItem("ghuk-hazard", "1");
+    setScreen("profile");
+    return;
+  }
+  holo.classList.remove("deny");
+  void holo.offsetWidth;
+  holo.classList.add("deny");
+  const line = document.getElementById("pwline");
+  if (line) {
+    line.classList.remove("shake");
+    void line.offsetWidth;
+    line.classList.add("shake");
+  }
 }
 
 function tryPassword(value) {
@@ -936,10 +982,17 @@ function tryPassword(value) {
 
 function takeKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (state.screen === "lock") {
+  if (state.screen === "lock" || state.screen === "hazard") {
+    if (e.key === "Escape" && state.screen === "hazard") {
+      e.preventDefault();
+      buffer = "";
+      setScreen("profiles");
+      return;
+    }
     if (e.key === "Enter") {
       e.preventDefault();
-      tryPassword(buffer);
+      if (state.screen === "hazard") tryHazard(buffer);
+      else tryPassword(buffer);
       return;
     }
     if (e.key === "Backspace" || e.key === "Delete") {
@@ -990,7 +1043,8 @@ window.addEventListener("keydown", takeKey);
 view.addEventListener("submit", (e) => {
   if (e.target.id !== "gate") return;
   e.preventDefault();
-  tryPassword(buffer);
+  if (state.screen === "hazard") tryHazard(buffer);
+  else tryPassword(buffer);
 });
 
 view.addEventListener("input", (e) => {
@@ -1020,13 +1074,21 @@ view.addEventListener("click", (e) => {
   if (go === "seal") {
     state.open = false;
     state.who = null;
+    state.hazard = false;
     buffer = "";
     sessionStorage.removeItem("ghuk-open");
+    sessionStorage.removeItem("ghuk-hazard");
     setScreen("lock");
     return;
   }
   if (go.startsWith("who:")) {
     state.who = go.slice(4);
+    const picked = PROFILES.find((x) => x.id === state.who);
+    if (picked && picked.locked && !state.hazard) {
+      buffer = "";
+      setScreen("hazard");
+      return;
+    }
     setScreen("profile");
     return;
   }

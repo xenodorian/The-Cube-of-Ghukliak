@@ -282,6 +282,18 @@ Prompt: Reorder and rewrite the profiles to match the Star Spawn conspiracy pass
 - The Sons of Strahd contract now names Flækingur Förufólk.
 - Pushed straight to `main`.
 
+### 2026-12-07 01:26 CST — Task received
+
+Prompt: Move Roko's Basilisk to the bottom, rename the list entry Info Hazard, and lock it behind the question "What Do You Want To Know" with the answer "The Truth". That unlocks the page titled Roko's Basilisk.
+
+### 2026-12-07 01:32 CST — Task completed
+
+- Info Hazard is profile 08. The three crews moved up to 05–07.
+- Opening it asks "What Do You Want To Know". "The Truth" (any case) reveals the page titled Roko's Basilisk. A wrong answer shakes and stays shut.
+- The unlock lasts until the cube is sealed. The answer is stored the same way as the cube password, not in plain text.
+- Pushed straight to `main`.
+
+
 
 
 
