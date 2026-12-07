@@ -332,6 +332,17 @@ Prompt: Make the decree text larger so it fills more of the empty stone, and mak
 - Both passages are the same block, 1034 by 1218, inside the carved border. Common is justified to that width. Ghukliak uses the same lines and the same outer size.
 - Replaced [decree.png](decree.png) and pushed straight to `main`.
 
+### 2026-12-07 01:53 CST — Task received
+
+Prompt: The enlarged decree stretched the words across the stone. That spacing is unusable.
+
+### 2026-12-07 01:58 CST — Task completed
+
+- Removed the forced justification. Words and runes sit at normal spacing again.
+- The two passages are the same size, 579 by 1161, and the letters are as large as that allows without pulling them apart.
+- Replaced [decree.png](decree.png) and pushed straight to `main`.
+
+
 
 
 
