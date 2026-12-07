@@ -238,6 +238,7 @@
   .rune { display: inline-block; width: 0.98em; height: 1.22em; vertical-align: -0.22em; overflow: visible; margin: 0 0.04em; }
   .holo-glass .rune { width: 0.85em; height: 1.05em; vertical-align: -0.16em; }
   .gap { display: inline-block; width: 0.42em; }
+  .punct { color: #3a1458; font-size: 1.15em; line-height: 1; }
   .mark { color: #b7efff; opacity: 0.85; }
   .beam {
     height: 14px;
@@ -652,6 +653,7 @@ function inlineText(str, force) {
   let out = "";
   for (const ch of str) {
     if (ch === " ") { out += '<span class="gap"></span>'; continue; }
+    if (ch === "?") { out += '<span class="punct">?</span>'; continue; }
     const g = glyph(ch, "holo");
     if (g) { out += g; continue; }
     if (DIGIT[ch]) { out += digitSvg(ch); continue; }
@@ -930,7 +932,7 @@ function renderHazard() {
   return (
     back("profiles", "All profiles") +
     '<form class="gate" id="gate" autocomplete="off">' +
-      '<div class="ask">' + inlineText("What Do You Want To Know") + "</div>" +
+      '<div class="ask">' + inlineText("What Do You Want To Know?") + "</div>" +
       '<div class="pw-wrap">' +
         '<div class="pwline" id="pwline"></div>' +
         '<input id="pw" class="capture" name="entry" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">' +

@@ -293,6 +293,16 @@ Prompt: Move Roko's Basilisk to the bottom, rename the list entry Info Hazard, a
 - The unlock lasts until the cube is sealed. The answer is stored the same way as the cube password, not in plain text.
 - Pushed straight to `main`.
 
+### 2026-12-07 01:28 CST — Task received
+
+Prompt: Add a question mark to the end of "What Do You Want To Know".
+
+### 2026-12-07 01:29 CST — Task completed
+
+- The prompt is now "What Do You Want To Know?". The mark stays a question mark in Ghukliak instead of collapsing into the punctuation dot.
+- Pushed straight to `main`.
+
+
 
 
 
