@@ -302,6 +302,17 @@ Prompt: Add a question mark to the end of "What Do You Want To Know".
 - The prompt is now "What Do You Want To Know?". The mark stays a question mark in Ghukliak instead of collapsing into the punctuation dot.
 - Pushed straight to `main`.
 
+### 2026-12-07 01:32 CST — Task received
+
+Prompt: Shrink the entered password so it fits the field. Move Info Hazard to sit between Profiles and Languages.
+
+### 2026-12-07 01:36 CST — Task completed
+
+- Password glyphs are smaller, and a long entry scales down so it stays inside the line. Checked with "Sword Coast Metallurgy".
+- Info Hazard is a menu entry between Profiles and Languages. It is no longer listed inside Profiles. Return from it goes back to the menu.
+- Pushed straight to `main`.
+
+
 
 
 

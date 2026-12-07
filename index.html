@@ -342,8 +342,11 @@
     min-height: 1.3em;
     border-bottom: 1px solid rgba(58, 20, 88, 0.45);
     padding: 8px 2px;
+    overflow: hidden;
   }
-  .pwline { min-height: 1.4em; line-height: 1.8; }
+  .pwline { min-height: 1.15em; line-height: 1.15; white-space: nowrap; display: inline-block; }
+  .pwline .rune { width: 0.62em; height: 0.76em; vertical-align: -0.1em; margin: 0 0.01em; }
+  .pwline .gap { width: 0.24em; }
   .capture {
     position: absolute;
     inset: 0;
@@ -463,7 +466,8 @@ const ICO = {
   orders: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 9 H21 l-5.4 4.1 2 6.4 L12 16.2 6.4 19.5 l2-6.4 L3 9 h6.8 Z"/></svg>',
   metal: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 9 7 l3 5 3-7 6 13 Z"/><path d="M8 18 h8 M12 18 v3"/></svg>',
   profiles: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.4"/><circle cx="16" cy="8" r="2.4"/><path d="M3.5 18.5 c.6-2.6 2.4-4 4.5-4 s3.9 1.4 4.5 4 M11.5 18.5 c.6-2.6 2.4-4 4.5-4 s3.9 1.4 4.5 4"/></svg>',
-  lang: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6 h9 v8 H4 Z M11 10 h9 v8 h-9 Z"/></svg>'
+  lang: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6 h9 v8 H4 Z M11 10 h9 v8 h-9 Z"/></svg>',
+  hazard: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 21 19.2 H3 Z"/><path d="M12 9.2 v5 M12 16.6 v.6"/></svg>'
 };
 
 const PROFILES = [
@@ -797,7 +801,11 @@ function paintCursor() {
 }
 
 function goBack() {
-  if (state.screen === "profile" || state.screen === "hazard") { setScreen("profiles"); return; }
+  if (state.screen === "profile" || state.screen === "hazard") {
+    const backTo = state.who === "roko" || state.screen === "hazard" ? "menu" : "profiles";
+    setScreen(backTo);
+    return;
+  }
   if (state.screen === "menu" || state.screen === "lock") return;
   setScreen("menu");
 }
@@ -819,6 +827,14 @@ function paintPw() {
   const line = document.getElementById("pwline");
   if (!line) return;
   line.innerHTML = inlineText(buffer) + '<i class="caret"></i>';
+  line.style.transform = "";
+  const wrap = line.parentElement;
+  if (!wrap) return;
+  const max = wrap.clientWidth - 2;
+  if (max > 0 && line.scrollWidth > max) {
+    line.style.transformOrigin = "left center";
+    line.style.transform = "scale(" + (max / line.scrollWidth) + ")";
+  }
 }
 
 function lightKey(ch) {
@@ -850,6 +866,7 @@ function renderMenu() {
       item("orders", ICO.orders, "Orders from The Star Spawn") +
       item("metal", ICO.metal, "Metal Deposit") +
       item("profiles", ICO.profiles, "Profiles") +
+      item("hazard", ICO.hazard, "Info Hazard") +
       item("languages", ICO.lang, "Languages") +
     "</div>" +
     '<button type="button" class="ghost" data-go="seal"><span class="label">' + inlineText("Seal the cube") + "</span></button>"
@@ -892,7 +909,7 @@ function renderMetal() {
 }
 
 function renderProfiles() {
-  const buttons = PROFILES.map((p) =>
+  const buttons = PROFILES.filter((p) => !p.locked).map((p) =>
     '<button type="button" class="holo-btn" data-go="who:' + p.id + '">' +
       '<span class="idx">' + inlineText(p.index) + "</span>" +
       '<span class="label">' + inlineText(p.name) + "</span>" +
@@ -907,8 +924,8 @@ function renderProfile() {
     ? '<p class="members">' + inlineText("Members: " + p.members.map((m) => m.split(". ")[0]).join(", ")) + "</p>"
     : "";
   return (
-    back("profiles", "All profiles") +
-    '<p class="kicker">' + inlineText(p.index) + "</p>" +
+    back(p.locked ? "menu" : "profiles", p.locked ? "Return" : "All profiles") +
+    (p.locked ? "" : '<p class="kicker">' + inlineText(p.index) + "</p>") +
     "<h2>" + inlineText(p.title || p.name) + "</h2>" +
     paras(p.body) +
     members
@@ -930,7 +947,7 @@ function renderLanguages() {
 
 function renderHazard() {
   return (
-    back("profiles", "All profiles") +
+    back("menu", "Return") +
     '<form class="gate" id="gate" autocomplete="off">' +
       '<div class="ask">' + inlineText("What Do You Want To Know?") + "</div>" +
       '<div class="pw-wrap">' +
@@ -988,7 +1005,7 @@ function takeKey(e) {
     if (e.key === "Escape" && state.screen === "hazard") {
       e.preventDefault();
       buffer = "";
-      setScreen("profiles");
+      setScreen("menu");
       return;
     }
     if (e.key === "Enter") {
@@ -1092,6 +1109,12 @@ view.addEventListener("click", (e) => {
       return;
     }
     setScreen("profile");
+    return;
+  }
+  if (go === "hazard") {
+    state.who = "roko";
+    buffer = "";
+    setScreen(state.hazard ? "profile" : "hazard");
     return;
   }
   setScreen(go);
