@@ -270,6 +270,19 @@ Prompt: Dreaming Dark is too small. Fill more of the page, and list members as "
 - Checked Dreaming Dark: no scroll, members on one line, corners of the text still on the opaque paper.
 - Pushed straight to `main`.
 
+### 2026-12-07 01:10 CST — Task received
+
+Prompt: Reorder and rewrite the profiles to match the Star Spawn conspiracy passages in the Catan doc (tab t.w5q65lbmuius).
+
+### 2026-12-07 01:20 CST — Task completed
+
+- Profiles now follow the doc: 01 Cutter Thorn (was Abraham), 02 Bram Thorn, 03 Vafur Shadowcloak, 04 Flækingur Förufólk (was Shadowcloak), 05 Roko's Basilisk, then the three crews as 06–08.
+- Wording is the first-person confession from the doc. A few typos in the source were corrected (mor/more, know/knew, possible/possibly, their/they're, I keeps/I keep, to kind/too kind, work from/for, stop at/stop the, damn/damned).
+- Accented letters in Förufólk fall back to the plain rune so the name is not a row of dots in Ghukliak.
+- The Sons of Strahd contract now names Flækingur Förufólk.
+- Pushed straight to `main`.
+
+
 
 
 
