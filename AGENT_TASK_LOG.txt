@@ -312,6 +312,17 @@ Prompt: Shrink the entered password so it fits the field. Move Info Hazard to si
 - Info Hazard is a menu entry between Profiles and Languages. It is no longer listed inside Profiles. Return from it goes back to the menu.
 - Pushed straight to `main`.
 
+### 2026-12-07 01:30 CST — Task received
+
+Prompt: A standalone image on the keyboard's stone. Left half, the royal decree against druids. Right half, the same decree in Ghukliak. (Paused while the password and menu were changed, then resumed.)
+
+### 2026-12-07 01:38 CST — Task completed
+
+- [decree.png](decree.png) is the tablet. Common is carved on the left, the same lines in the keyboard's Ghukliak on the right. Wording is unchanged, including "here by" and "Fire" versus "Flames".
+- The stone is the keyboard texture, scaled up so the decree fits inside the carved border.
+- Pushed straight to `main`.
+
+
 
 
 
