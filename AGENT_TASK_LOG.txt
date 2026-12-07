@@ -320,7 +320,9 @@ Prompt: A standalone image on the keyboard's stone. Left half, the royal decree 
 
 - [decree.png](decree.png) is the tablet. Common is carved on the left, the same lines in the keyboard's Ghukliak on the right. Wording is unchanged, including "here by" and "Fire" versus "Flames".
 - The stone is the keyboard texture, scaled up so the decree fits inside the carved border.
+- The Pages workflow only copied the cube files, so the tablet was missing from the live site. It is copied now.
 - Pushed straight to `main`.
+
 
 
 
